@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-rewind"
+version = "0.1.0"
+description = "A time-travel debugger for LLM agents: record a run, then replay reality from any step."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "rewind contributors" }]
+keywords = ["llm", "agents", "debugging", "observability", "claude", "anthropic", "ai"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Debuggers",
+]
+dependencies = ["anthropic>=0.40"]
+
+[project.urls]
+Homepage = "https://github.com/oavlloh-wq/rewind"
+Issues = "https://github.com/oavlloh-wq/rewind/issues"
+
+[project.scripts]
+rewind = "rewind.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rewind"]
